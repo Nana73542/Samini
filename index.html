@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Personal Timetable Project</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    margin: 50px;
+    padding: 100px;
+    text-align: center;
+  }
+
+
+  /* Heading styles with glowing blue shine */
+  h1 {
+    font-size: 38px;
+    color: #007BFF;
+    text-shadow: 0 0 25px rgba(0, 123, 255, 0.95),
+                 0 0 45px rgba(0, 123, 255, 0.85),
+                 0 0 70px rgba(0, 123, 255, 0.8);
+    letter-spacing: 1.5px;
+    margin-top: 10px;
+    animation: shine 3s infinite alternate;
+  }
+
+  @keyframes shine {
+    from { text-shadow: 0 0 20px rgba(0, 123, 255, 0.8), 0 0 40px rgba(0, 123, 255, 0.6); }
+    to { text-shadow: 0 0 60px rgba(0, 123, 255, 1), 0 0 80px rgba(0, 123, 255, 0.9); }
+  }
+
+  h2 {
+    font-size: 22px;
+    color: #004B8D;
+    margin-top: -10px;
+    text-transform: uppercase;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px auto;
+  }
+
+  /* Animated section boxes */
+  .section {
+    background: #fff;
+    margin: 25px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    position: relative;
+    animation: gentleFloat 5s ease-in-out infinite;
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 18px;
+    background: linear-gradient(45deg, #4A90E2, #50C878, #FF8C00);
+    z-index: -1;
+    filter: blur(20px);
+    opacity: 0.6;
+    animation: borderGlow 6s linear infinite;
+  }
+
+  @keyframes borderGlow {
+    0% { background: linear-gradient(45deg, #4A90E2, #50C878, #FF8C00); }
+    50% { background: linear-gradient(45deg, #FF8C00, #4A90E2, #50C878); }
+    100% { background: linear-gradient(45deg, #50C878, #FF8C00, #4A90E2); }
+  }
+
+  .section:hover {
+    transform: scale(1.04);
+  }
+
+  /* Section headers */
+  .section h3 {
+    margin: 0;
+    padding: 15px;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+  .section-content {
+    display: none;
+    padding: 20px;
+    text-align: left;
+  }
+
+  /* Unique colors + background shadow for each section */
+  .morning h3 { background-color: #4A90E2; }
+  .afternoon h3 { background-color: #50C878; }
+  .evening h3 { background-color: #FF8C00; }
+
+  .morning {
+    box-shadow: 0 0 40px rgba(74, 144, 226, 0.4);
+  }
+
+  .afternoon {
+    box-shadow: 0 0 40px rgba(80, 200, 120, 0.4);
+  }
+
+  .evening {
+    box-shadow: 0 0 40px rgba(255, 140, 0, 0.4);
+  }
+
+  .section.active .section-content {
+    display: block;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+  }
+
+  footer {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f4f4f4;
+    color: #333;
+    font-size: 14px;
+  }
+
+  footer a {
+    color: #007BFF;
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-symbol {
+    font-size: 20px;
+    color: #007BFF;
+  }
+</style>
+</head>
+<body>
+<h1></h1>
+  <h2>Personal Timetable Project</h2>
+
+  <div class="container">
+    <div class="section morning">
+      <h3 onclick="toggleSection(this)">🌅 Morning Session (6:00 AM - 9:00 AM)</h3>
+      <div class="section-content">
+        <table>
+          <tr><th>Subject</th><th>Time</th></tr>
+          <tr><td>Core Mathematics</td><td>4:30 - 6:00</td></tr>
+          <tr><td>English Language</td><td>6:00 - 6:50</td></tr>
+          <tr><td>Science</td><td>6:50 - 8:00</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section afternoon">
+      <h3 onclick="toggleSection(this)">🌞 Afternoon Session (11:00 AM - 1:00 PM)</h3>
+      <div class="section-content">
+        <table>
+          <tr><th>Subject</th><th>Time</th></tr>
+          <tr><td>Social Studies</td><td>11:00 - 11:50</td></tr>
+          <tr><td>Elective ICT</td><td>11:50- 12:50</td></tr>
+          <tr><td>Economics</td><td>12:50 - 2:00</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="section evening">
+      <h3 onclick="toggleSection(this)">🌙 Evening Session (7:00 PM - 10:00 PM)</h3>
+      <div class="section-content">
+        <table>
+          <tr><th>Subject</th><th>Time</th></tr>
+          <tr><td>Elective Mathematics</td><td>7:00 - 8:00</td></tr>
+          <tr><td>Geography</td><td>8:00 - 9:00</td></tr>
+          <tr><td>Physical Education</td><td>9:00 - 10:00</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
